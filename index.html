@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cổng Luyện Đề Thi Toán Miễn Phí | Chuẩn Cấu Trúc GDPT 2018</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #2b4c7e;
+    --navy-bg: #eef3f9;
+    --green: #16a34a;
+    --red: #dc2626;
+    --amber: #d97706;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+  .math { font-family: 'Times New Roman', Times, serif; }
+  .m { font-style: italic; font-family: 'Times New Roman', Times, serif; }
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    line-height: 1.12;
+    margin: 0 2px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .frac .num { display: block; border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { display: block; padding: 2px 3px 0; }
+  .lim-box {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.05;
+    margin: 0 2px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .lim-top { display: block; }
+  .lim-sub { display: block; font-size: 0.68em; white-space: nowrap; }
+  .sqrt-wrap { display: inline-block; white-space: nowrap; font-family: 'Times New Roman', Times, serif; }
+  .sqrt-rad { display: inline-block; border-top: 1px solid currentColor; padding: 1px 3px 0; margin-left: -1px; }
+  .key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #475569;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+    margin: 0 1px;
+  }
+  input[type="text"], input[type="number"] { font-size: 16px !important; }
+  .fade-in { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- ========== HEADER / NAVBAR ========== -->
+<header class="sticky top-0 z-40 bg-[#1b365d] text-white shadow-md">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 cursor-pointer" id="nav-home-brand">
+      <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg">∑</div>
+      <div>
+        <div class="font-bold text-sm sm:text-base leading-tight">Cổng Luyện Đề Toán 2018</div>
+        <div class="text-[11px] text-slate-300 leading-tight">Miễn phí • Chuẩn Bộ GD&amp;ĐT (22 câu)</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btn-nav-home" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 transition">Trang chủ</button>
+      <button id="btn-nav-guide" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/90 hover:bg-sky-500 transition">Hướng dẫn đưa lên Web</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== VIEW 1: TRANG CHỦ CỔNG ĐỀ THI ========== -->
+<main id="view-home" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-6 fade-in">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-[#1b365d] via-[#244575] to-[#1e5631] text-white rounded-2xl p-6 sm:p-8 shadow-lg mb-6">
+    <div class="max-w-3xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+        ✨ Dành cho học sinh THPT • Chạy mượt trên iPhone &amp; Android
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+        Hệ Thống Luyện Đề Thi Toán Theo Cấu Trúc Mới GDPT 2018
+      </h1>
+      <p class="text-slate-200 text-sm sm:text-base mb-5">
+        Mỗi đề thi gồm đủ <strong>3 phần chuẩn Bộ Giáo dục</strong>: 12 câu Trắc nghiệm nhiều lựa chọn (3đ) • 4 câu Đúng/Sai (4đ) • 6 câu Trả lời ngắn (3đ). Tự động chấm điểm, bấm giờ 90 phút, giải thích chi tiết từng phương án và giới hạn 2 lượt làm/học sinh.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-open-exam="toan11-b15" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm sm:text-base shadow transition">
+          ▶ Vào thi ngay: Toán 11 – Bài 15
+        </button>
+        <button type="button" id="btn-hero-guide" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base border border-white/25 transition">
+          🚀 Cách xuất bản miễn phí
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter -->
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <h2 class="text-lg sm:text-xl font-bold text-[#1b365d]">Danh sách đề luyện tập</h2>
+    <div class="flex flex-wrap gap-2" id="grade-filters">
+      <button type="button" data-grade="all" class="grade-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1b365d] text-white">Tất cả</button>
+      <button type="button" data-grade="11" class="grade-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200">Toán 11</button>
+      <button type="button" data-grade="12" class="grade-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200">Toán 12</button>
+    </div>
+  </div>
+
+  <!-- Exam Cards Grid -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8" id="exam-list-grid"></section>
+
+  <!-- Features -->
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-2">📱</div>
+      <h3 class="font-bold text-slate-900 mb-1">Tối ưu Android &amp; iPhone</h3>
+      <p class="text-sm text-slate-600">Nút bấm lớn, ô nhập số không tự zoom trên iOS Safari, có bảng điều hướng nhảy nhanh tới từng câu.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-2">⏱️</div>
+      <h3 class="font-bold text-slate-900 mb-1">Giới hạn 2 lượt &amp; Đếm giờ</h3>
+      <p class="text-sm text-slate-600">Đồng hồ đếm ngược chuẩn 90 phút, lưu lịch sử điểm Lượt 1 &amp; Lượt 2, khóa nút làm lại khi hết lượt.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-2">📊</div>
+      <h3 class="font-bold text-slate-900 mb-1">Tự động gửi về Google Sheets</h3>
+      <p class="text-sm text-slate-600">Chỉ cần dán đường link Web App Google Apps Script vào 1 dòng code duy nhất để thu điểm cả lớp tự động.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ========== VIEW 2: PHÒNG THI TƯƠNG TÁC ========== -->
+<main id="view-exam" class="hidden flex-1 w-full fade-in">
+  <!-- Sticky Exam HUD -->
+  <div class="sticky top-[60px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+        <span id="hud-student" class="px-2.5 py-1 rounded-lg bg-slate-100 text-[#1b365d]">👤 Chưa nhập tên</span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800">Lượt: <span id="hud-attempt">1/2</span></span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">⏱ <span id="hud-timer">90:00</span></span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800">Đã làm: <span id="hud-done">0/34</span></span>
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800">Điểm: <span id="hud-score">0,00</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-exam-sound" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold bg-white hover:bg-slate-50">🔊</button>
+        <button type="button" id="btn-exam-submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">Nộp bài &amp; Tổng kết</button>
+        <button type="button" id="btn-exam-retry" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed">Lượt 2</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-5 pb-20">
+    <!-- Title Banner -->
+    <div class="bg-white rounded-2xl p-5 border-t-4 border-[#1b365d] shadow-sm mb-4 text-center">
+      <h1 id="exam-title" class="text-lg sm:text-2xl font-extrabold text-[#1b365d] uppercase"></h1>
+      <p id="exam-subtitle" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      <div id="exam-lock-banner" class="hidden mt-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold">
+        🔒 Bạn đã sử dụng tối đa 2 lượt làm bài cho đề thi này.
+      </div>
+    </div>
+
+    <!-- Filter & Navigator -->
+    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm mb-5">
+      <div class="flex flex-wrap gap-2 mb-3" id="part-filter-tabs">
+        <button type="button" data-part="all" class="part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b365d] text-white">Tất cả (22 câu)</button>
+        <button type="button" data-part="p1" class="part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Phần I (12 TN)</button>
+        <button type="button" data-part="p2" class="part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Phần II (4 Đ/S)</button>
+        <button type="button" data-part="p3" class="part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Phần III (6 TLN)</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5 items-center" id="exam-nav-grid"></div>
+    </div>
+
+    <!-- Questions container -->
+    <div id="exam-questions-root"></div>
+  </div>
+</main>
+
+<!-- ========== VIEW 3: HƯỚNG DẪN ĐƯA LÊN WEB MIỄN PHÍ ========== -->
+<main id="view-guide" class="hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-6 fade-in">
+  <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200">
+    <h1 class="text-xl sm:text-2xl font-extrabold text-[#1b365d] mb-2">
+      🚀 Hướng Dẫn Đưa Trang Web Này Lên Mạng Miễn Phí (100% Chạy Tốt Trên iPhone &amp; Android)
+    </h1>
+    <p class="text-sm text-slate-600 mb-6">
+      Bạn chỉ cần tải tệp HTML này về máy tính, đổi tên thành <code class="px-1.5 py-0.5 rounded bg-slate-100 font-bold">index.html</code> và làm theo 1 trong 2 cách miễn phí dưới đây:
+    </p>
+
+    <div class="space-y-5">
+      <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+        <h2 class="font-bold text-blue-900 text-base mb-2">Cách 1: Dùng Netlify Drop (Nhanh nhất – 30 giây, học sinh không cần đăng nhập)</h2>
+        <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+          <li>Đổi tên file vừa tải về thành <strong>index.html</strong> và bỏ vào 1 thư mục trống.</li>
+          <li>Truy cập <span class="font-semibold text-blue-700">app.netlify.com/drop</span> trên trình duyệt máy tính.</li>
+          <li><strong>Kéo và thả cả thư mục</strong> chứa <code>index.html</code> vào khung tải lên.</li>
+          <li>Copy đường link <code>https://ten-trang.netlify.app</code> gửi vào nhóm lớp Zalo/Messenger cho học sinh!</li>
+        </ol>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+        <h2 class="font-bold text-emerald-900 text-base mb-2">Cách 2: Dùng GitHub Pages (Ổn định vĩnh viễn, dễ cập nhật thêm đề mới)</h2>
+        <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+          <li>Tạo tài khoản miễn phí tại <span class="font-semibold text-emerald-700">github.com</span> → tạo Repository mới tên <code>luyen-de-toan</code> (chọn Public).</li>
+          <li>Nhấn <strong>Add file → Upload files</strong>, tải file <code>index.html</code> lên rồi nhấn <strong>Commit changes</strong>.</li>
+          <li>Vào <strong>Settings → Pages</strong> → mục Branch chọn <code>main</code> → nhấn <strong>Save</strong>.</li>
+          <li>Sau 1 phút, trang web của bạn sẽ hoạt động vĩnh viễn tại <code>https://ten-tai-khoan.github.io/luyen-de-toan/</code>.</li>
+        </ol>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+        <h2 class="font-bold text-amber-900 text-base mb-2">Cách gắn tự động thu điểm về Google Sheets</h2>
+        <p class="text-sm text-slate-700">
+          Mở file <code>index.html</code> bằng Notepad, tìm dòng <code class="bg-white px-1 rounded border">const GOOGLE_SHEET_URL = "";</code> và dán URL Web App Google Apps Script của bạn (có đuôi <code>/exec</code>) vào giữa 2 dấu ngoặc kép. Mỗi khi học sinh bấm <strong>Nộp bài &amp; Tổng kết</strong>, điểm sẽ tự động ghi về Google Sheets của bạn.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-end">
+      <button type="button" id="btn-guide-back" class="px-5 py-2.5 rounded-xl bg-[#1b365d] text-white font-bold text-sm hover:bg-[#2b4c7e]">← Quay lại Trang chủ</button>
+    </div>
+  </div>
+</main>
+
+<!-- ========== MODAL NHẬP THÔNG TIN HỌC SINH ========== -->
+<div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in">
+    <h3 class="text-lg font-extrabold text-[#1b365d] mb-1">📝 Nhập Thông Tin Thí Sinh</h3>
+    <p class="text-xs sm:text-sm text-slate-600 mb-4">Mỗi học sinh được phép làm <strong>tối đa 2 lượt</strong> cho đề thi này.</p>
+    <div class="space-y-3 mb-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên</label>
+        <input type="text" id="inp-name" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1b365d] focus:ring-2 focus:ring-blue-100 outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Lớp</label>
+        <input type="text" id="inp-class" placeholder="Ví dụ: 11A1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1b365d] focus:ring-2 focus:ring-blue-100 outline-none">
+      </div>
+    </div>
+    <div id="login-err" class="hidden text-rose-600 text-xs font-semibold mb-3">Vui lòng nhập đầy đủ Họ tên và Lớp!</div>
+    <div class="flex gap-2">
+      <button type="button" id="btn-login-cancel" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Hủy</button>
+      <button type="button" id="btn-login-start" class="flex-1 py-2.5 rounded-xl bg-[#1b365d] hover:bg-[#2b4c7e] text-white font-bold text-sm">Bắt đầu làm bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL TỔNG KẾT & CHẤM ĐIỂM ========== -->
+<div id="modal-summary" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto fade-in">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+      <h3 class="text-lg font-extrabold text-[#1b365d]">📊 Kết Quả Bài Làm</h3>
+      <button type="button" id="btn-sum-close" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">×</button>
+    </div>
+
+    <div class="text-center mb-4">
+      <div class="text-4xl font-extrabold text-[#1b365d]" id="sum-total-score">0,00 / 10</div>
+      <div class="text-sm text-slate-600 mt-1" id="sum-student-info"></div>
+      <div class="text-xs font-semibold text-emerald-700 mt-1" id="sum-detail-count"></div>
+    </div>
+
+    <table class="w-full text-sm border-collapse mb-4">
+      <thead>
+        <tr class="bg-slate-100 text-[#1b365d]">
+          <th class="border border-slate-200 py-2">Phần thi</th>
+          <th class="border border-slate-200 py-2">Số ý đúng</th>
+          <th class="border border-slate-200 py-2">Điểm</th>
+          <th class="border border-slate-200 py-2">Tối đa</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr>
+          <td class="border border-slate-200 py-2 font-medium">Phần I (12 TN)</td>
+          <td class="border border-slate-200 py-2" id="sum-p1-cnt">0/12</td>
+          <td class="border border-slate-200 py-2 font-bold" id="sum-p1-pts">0,00</td>
+          <td class="border border-slate-200 py-2">3,00</td>
+        </tr>
+        <tr>
+          <td class="border border-slate-200 py-2 font-medium">Phần II (4 Đ/S)</td>
+          <td class="border border-slate-200 py-2" id="sum-p2-cnt">0/16</td>
+          <td class="border border-slate-200 py-2 font-bold" id="sum-p2-pts">0,00</td>
+          <td class="border border-slate-200 py-2">4,00</td>
+        </tr>
+        <tr>
+          <td class="border border-slate-200 py-2 font-medium">Phần III (6 TLN)</td>
+          <td class="border border-slate-200 py-2" id="sum-p3-cnt">0/6</td>
+          <td class="border border-slate-200 py-2 font-bold" id="sum-p3-pts">0,00</td>
+          <td class="border border-slate-200 py-2">3,00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="sum-history" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm mb-3"></div>
+    <div id="sum-gsheet-msg" class="text-xs text-slate-600 mb-4"></div>
+
+    <div class="flex flex-wrap justify-end gap-2">
+      <button type="button" id="btn-sum-retry" class="hidden px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm">↺ Chuyển sang Lượt 2/2</button>
+      <button type="button" id="btn-sum-ok" class="px-5 py-2 rounded-xl bg-[#1b365d] text-white font-bold text-sm">Xem lại lời giải</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+  Cổng Luyện Đề Thi Toán Chuẩn GDPT 2018 • Thiết kế miễn phí hỗ trợ học tập trên iPhone &amp; Android
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // Dán URL Web App Google Apps Script (/exec) của bạn vào đây để tự động thu điểm cả lớp:
+  const GOOGLE_SHEET_URL = "";
+  const STORAGE_KEY = "cong_luyen_de_toan_2018_v1";
+  const MAX_ATTEMPTS = 2;
+  const LIM = `<span class="lim-box"><span class="lim-top">lim</span><span class="lim-sub">n→+∞</span></span>`;
+
+  // ==================== KHO ĐỀ THI ====================
+  const EXAMS = [
+    {
+      id: 'toan11-b15',
+      grade: '11',
+      title: 'Toán 11 – Bài 15: Giới Hạn Của Dãy Số',
+      subtitle: 'Bộ sách Kết Nối Tri Thức • Đề số 01 (12 TN + 4 Đ/S + 6 TLN) • Thời gian: 90 phút',
+      durationMin: 90,
+      part1: [
+        { id: 1, stem: `Tìm ${LIM} <span class="frac"><span class="num">2<span class="m">n</span> + 1</span><span class="den"><span class="m">n</span> + 1</span></span>.`, options: { A: '1.', B: '2.', C: '0.', D: '+∞.' }, correct: 'B', exp: 'Chia cả tử và mẫu cho n, giới hạn bằng 2/1 = 2.', casio: 'Nhập (2X+1)/(X+1), CALC 10^9 → 2.' },
+        { id: 2, stem: `Cho lim uₙ = a, lim vₙ = b. Mệnh đề nào sau đây <strong>sai</strong>?`, options: { A: 'lim(uₙ + vₙ) = a + b.', B: 'lim(uₙ − vₙ) = a − b.', C: 'lim(uₙ / vₙ) = a / b.', D: 'lim(uₙ · vₙ) = a · b.' }, correct: 'C', exp: 'Giới hạn của thương chỉ đúng khi có điều kiện b ≠ 0.' },
+        { id: 3, stem: `Tìm ${LIM} <span class="frac"><span class="num">3<sup>n</sup> − 2<sup>n</sup></span><span class="den">3<sup>n</sup> + 1</span></span>.`, options: { A: '0.', B: '−1.', C: '1.', D: '3.' }, correct: 'C', exp: 'Chia tử và mẫu cho 3ⁿ được (1 − (2/3)ⁿ)/(1 + (1/3)ⁿ) → 1.', casio: 'Nhập (3^X-2^X)/(3^X+1), CALC 50 → 1.' },
+        { id: 4, stem: `Cho |uₙ| ≤ vₙ và lim vₙ = 0. Mệnh đề nào <strong>đúng</strong>?`, options: { A: 'lim uₙ = 0.', B: 'lim uₙ = 1.', C: 'lim uₙ = +∞.', D: 'lim uₙ = −∞.' }, correct: 'A', exp: 'Theo định lí kẹp: |uₙ| ≤ vₙ và lim vₙ = 0 ⇒ lim uₙ = 0.' },
+        { id: 5, stem: `Cho hai dãy không âm uₙ, vₙ có lim uₙ = a, lim vₙ = b. Mệnh đề nào <strong>sai</strong>?`, options: { A: 'lim √uₙ = √a.', B: 'lim √(uₙ + vₙ) = √(a + b).', C: 'lim √(uₙ·vₙ) = √(a·b).', D: 'lim √(uₙ/vₙ) = √(a/b) với mọi b ≥ 0.' }, correct: 'D', exp: 'Mẫu số không được bằng 0, cần điều kiện b > 0.' },
+        { id: 6, stem: `Tính ${LIM} <span class="frac"><span class="num">1 + 3 + 5 + ... + (2n − 1)</span><span class="den">2n² + 3</span></span>.`, options: { A: '1/2.', B: '1.', C: '2.', D: '0.' }, correct: 'A', exp: 'Tổng n số lẻ đầu tiên là n², nên lim n²/(2n²+3) = 1/2.' },
+        { id: 7, stem: `Tìm công bội q của cấp số nhân lùi vô hạn biết u₁ = 2 và S = 4.`, options: { A: '1/4.', B: '1/2.', C: '−1/2.', D: '2.' }, correct: 'B', exp: 'S = u₁/(1−q) ⇔ 4 = 2/(1−q) ⇔ q = 1/2.' },
+        { id: 8, stem: `Tính tổng S = 1 + 1/2 + 1/4 + 1/8 + ... + 1/2ⁿ + ...`, options: { A: '1.', B: '2.', C: '4.', D: '3/2.' }, correct: 'B', exp: 'S = 1 / (1 − 1/2) = 2.' },
+        { id: 9, stem: `Cấp số nhân lùi vô hạn có u₁ = 1, q = −1/2. Tổng S bằng:`, options: { A: '2/3.', B: '2.', C: '1/2.', D: '3/2.' }, correct: 'A', exp: 'S = 1 / (1 − (−1/2)) = 2/3.' },
+        { id: 10, stem: `Giới hạn ${LIM} <span class="frac"><span class="num">3n² − 2n + 1</span><span class="den">n² + 5</span></span> bằng:`, options: { A: '0.', B: '1.', C: '3.', D: '+∞.' }, correct: 'C', exp: 'Chia tử và mẫu cho n² được 3/1 = 3.', casio: 'CALC 10^6 → 3.' },
+        { id: 11, stem: `Giới hạn ${LIM} (<span class="sqrt-wrap">√<span class="sqrt-rad">n² + 2n</span></span> − n) bằng:`, options: { A: '0.', B: '1.', C: '2.', D: '+∞.' }, correct: 'B', exp: 'Nhân liên hợp được 2n / (√(n²+2n) + n) → 2/2 = 1.', casio: 'CALC 10^6 → 0,9999995 ≈ 1.' },
+        { id: 12, stem: `Giới hạn ${LIM} <span class="frac"><span class="num">2n − 3</span><span class="den">5n² + 1</span></span> bằng:`, options: { A: '0.', B: '2/5.', C: '−3.', D: '+∞.' }, correct: 'A', exp: 'Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng 0.' }
+      ],
+      part2: [
+        {
+          id: 1,
+          stem: `Cho L₁ = ${LIM} <span class="frac"><span class="num">an + 1</span><span class="den">2n + 3</span></span> và L₂ = ${LIM} <span class="frac"><span class="num">bn² + n</span><span class="den">n² + 1</span></span> (a, b ∈ ℝ).`,
+          items: [
+            { key: 'a', text: 'Với a = 4 thì L₁ = 2.', ans: true, exp: 'L₁ = a/2 = 4/2 = 2.' },
+            { key: 'b', text: 'Với b = −1 thì L₂ = −1.', ans: true, exp: 'L₂ = b = −1.' },
+            { key: 'c', text: 'L₁ luôn hữu hạn với mọi a ∈ ℝ.', ans: true, exp: 'L₁ = a/2 luôn là số thực hữu hạn.' },
+            { key: 'd', text: 'L₂ luôn khác 0 với mọi b ∈ ℝ.', ans: false, exp: 'Khi b = 0 thì L₂ = 0.' }
+          ]
+        },
+        {
+          id: 2,
+          stem: `Cho uₙ = (2n − 1)/(n + 1) và vₙ = (3ⁿ + 1)/(2·3ⁿ − 5).`,
+          items: [
+            { key: 'a', text: 'lim uₙ = 2.', ans: true, exp: 'Chia tử và mẫu cho n.' },
+            { key: 'b', text: 'lim vₙ = 1/2.', ans: true, exp: 'Chia tử và mẫu cho 3ⁿ.' },
+            { key: 'c', text: 'lim(uₙ + vₙ) = 5/2.', ans: true, exp: '2 + 1/2 = 5/2.' },
+            { key: 'd', text: 'Có 2 giá trị nguyên dương của k để lim(uₙ − k·vₙ) = 0.', ans: false, exp: 'Chỉ có 1 giá trị là k = 4.' }
+          ]
+        },
+        {
+          id: 3,
+          stem: `Cho uₙ = (1 + 2 + ... + n)/n² và vₙ = (1/2)ⁿ.`,
+          items: [
+            { key: 'a', text: 'uₙ = (n + 1)/(2n).', ans: true, exp: '1+2+...+n = n(n+1)/2.' },
+            { key: 'b', text: 'lim uₙ = 1/2.', ans: true, exp: 'lim (n+1)/(2n) = 1/2.' },
+            { key: 'c', text: 'lim vₙ = 1.', ans: false, exp: 'lim (1/2)ⁿ = 0.' },
+            { key: 'd', text: 'Tổng v₁ + v₂ + ... + vₙ + ... bằng 1.', ans: true, exp: 'S = (1/2)/(1 − 1/2) = 1.' }
+          ]
+        },
+        {
+          id: 4,
+          stem: `Một bệnh nhân mỗi ngày uống 1 viên thuốc 150 mg. Sau ngày đầu, trước mỗi lần uống hàm lượng thuốc cũ còn tồn dư 5%.`,
+          items: [
+            { key: 'a', text: 'Ngay trước khi uống ngày thứ 2 còn 7,5 mg.', ans: true, exp: '150 × 0,05 = 7,5 mg.' },
+            { key: 'b', text: 'Ngay sau khi uống ngày thứ 2 có 157,5 mg.', ans: true, exp: '7,5 + 150 = 157,5 mg.' },
+            { key: 'c', text: 'Sau ngày thứ 4 có 157,89375 mg.', ans: true, exp: '150(1 + 0,05 + 0,05² + 0,05³) = 157,89375 mg.' },
+            { key: 'd', text: 'Lâu dài hàm lượng thuốc tiến tới 157,9 mg (làm tròn phần mười).', ans: true, exp: '150/(1−0,05) ≈ 157,8947 ≈ 157,9 mg.' }
+          ]
+        }
+      ],
+      part3: [
+        { id: 1, stem: `Cho ${LIM} <span class="frac"><span class="num">an² + 3n − 1</span><span class="den">2n² + 1</span></span> = 4. Tính a.`, ans: '8', valid: ['8'], exp: 'a/2 = 4 ⇒ a = 8.' },
+        { id: 2, stem: `Biết ${LIM} (<span class="sqrt-wrap">√<span class="sqrt-rad">4n² + 6n + 1</span></span> − 2n) = a/b (tối giản, b > 0). Tính a + b.`, ans: '5', valid: ['5'], exp: 'Nhân liên hợp được 6/(2+2) = 3/2 ⇒ a+b = 5.' },
+        { id: 3, stem: `Thả bóng cao su từ độ cao 63 m, mỗi lần nảy lên bằng 2/5 độ cao trước đó. Tổng hành trình (m) là bao nhiêu?`, ans: '147', valid: ['147'], exp: '63 + 2 · [63·(2/5) / (1 − 2/5)] = 63 + 84 = 147 m.' },
+        { id: 4, stem: `Hình vuông cạnh 4 cm, nối trung điểm liên tiếp vô hạn lần. Tính tổng diện tích các hình vuông (cm²).`, ans: '32', valid: ['32'], exp: 'S₁ = 16, q = 1/2 ⇒ S = 16 / (1 − 1/2) = 32.' },
+        { id: 5, stem: `Tam giác OMN vuông cân tại O (OM = ON = 6), vẽ dãy hình vuông nối tiếp vô hạn. Tính tổng diện tích các hình vuông.`, ans: '12', valid: ['12'], exp: 'S₁ = 9, q = 1/4 ⇒ S = 9 / (1 − 1/4) = 12.' },
+        { id: 6, stem: `Sơn bức tường chữ nhật 6 m × 3 m xen kẽ vàng/xanh theo cách cắt hình vuông liên tiếp vô hạn. Tiền công 50 nghìn/m². Hỏi cần tối đa bao nhiêu nghìn đồng?`, ans: '900', valid: ['900'], exp: '6 × 3 × 50 = 900 (nghìn đồng).' }
+      ]
+    },
+    {
+      id: 'toan12-hk1-de3',
+      grade: '12',
+      title: 'Toán 12 – Ôn Tập Học Kỳ I (Sắp ra mắt)',
+      subtitle: 'Hàm số • Vectơ & Oxyz • Thống kê ghép nhóm • 22 câu chuẩn GDPT 2018',
+      durationMin: 90,
+      comingSoon: true
+    }
+  ];
+
+  // ==================== STATE ====================
+  let store = { studentName: '', studentClass: '', exams: {} };
+  let activeExam = null;
+  let timerInterval = null;
+  let remainingSec = 90 * 60;
+  let soundOn = true;
+  let pendingExamId = null;
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) store = { ...store, ...JSON.parse(raw) };
+    } catch (e) {}
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function getExamState(examId) {
+    if (!store.exams[examId]) {
+      store.exams[examId] = { attempt: 1, finished: 0, sent: {}, history: [], p1: {}, p2: {}, p3: {} };
+    }
+    return store.exams[examId];
+  }
+
+  function playTone(ok) {
+    if (!soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.setValueAtTime(ok ? 680 : 220, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(ok ? 980 : 160, ctx.currentTime + 0.14);
+      g.gain.setValueAtTime(0.1, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+      o.start(); o.stop(ctx.currentTime + 0.21);
+    } catch (e) {}
+  }
+
+  // ==================== VIEWS ====================
+  function showView(name) {
+    ['view-home', 'view-exam', 'view-guide'].forEach(id => {
+      document.getElementById(id).classList.toggle('hidden', id !== `view-${name}`);
+    });
+    if (name !== 'exam' && timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderHome(gradeFilter = 'all') {
+    const grid = document.getElementById('exam-list-grid');
+    const list = EXAMS.filter(e => gradeFilter === 'all' || e.grade === gradeFilter);
+    grid.innerHTML = list.map(e => {
+      const es = getExamState(e.id);
+      const badge = e.comingSoon
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">Đang cập nhật</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Sẵn sàng • Lượt ${es.attempt}/2</span>`;
+      return `
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#1b365d]">Toán ${e.grade}</span>
+              ${badge}
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">${e.title}</h3>
+            <p class="text-xs text-slate-600 mb-4">${e.subtitle}</p>
+          </div>
+          <button type="button" data-open-exam="${e.id}" ${e.comingSoon ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-bold text-sm transition ${e.comingSoon ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#1b365d] hover:bg-[#2b4c7e] text-white'}">
+            ${e.comingSoon ? 'Sắp mở đề' : '▶ Bắt đầu / Tiếp tục làm bài'}
+          </button>
+        </article>`;
+    }).join('');
+  }
+
+  function startExam(examId) {
+    const ex = EXAMS.find(x => x.id === examId);
+    if (!ex || ex.comingSoon) return;
+    if (!store.studentName || !store.studentClass) {
+      pendingExamId = examId;
+      document.getElementById('inp-name').value = store.studentName || '';
+      document.getElementById('inp-class').value = store.studentClass || '';
+      document.getElementById('modal-login').classList.remove('hidden');
+      return;
+    }
+    activeExam = ex;
+    showView('exam');
+    document.getElementById('exam-title').textContent = ex.title;
+    document.getElementById('exam-subtitle').textContent = ex.subtitle;
+    remainingSec = ex.durationMin * 60;
+    startTimer();
+    renderExamQuestions();
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    const tick = () => {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const s = String(remainingSec % 60).padStart(2, '0');
+      document.getElementById('hud-timer').textContent = `${m}:${s}`;
+      if (remainingSec > 0) remainingSec--;
+      else clearInterval(timerInterval);
+    };
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function renderExamQuestions() {
+    const es = getExamState(activeExam.id);
+    const root = document.getElementById('exam-questions-root');
+    const nav = document.getElementById('exam-nav-grid');
+
+    let navHtml = '<span class="text-[11px] font-bold text-slate-500 mr-1">P.I:</span>';
+    activeExam.part1.forEach(q => { navHtml += `<button type="button" data-jump="q-p1-${q.id}" id="nav-p1-${q.id}" class="w-8 h-8 rounded-lg border border-slate-200 text-xs font-bold bg-white">${q.id}</button>`; });
+    navHtml += '<span class="text-[11px] font-bold text-slate-500 ml-2 mr-1">P.II:</span>';
+    activeExam.part2.forEach(q => { navHtml += `<button type="button" data-jump="q-p2-${q.id}" id="nav-p2-${q.id}" class="px-2 h-8 rounded-lg border border-slate-200 text-xs font-bold bg-white">II.${q.id}</button>`; });
+    navHtml += '<span class="text-[11px] font-bold text-slate-500 ml-2 mr-1">P.III:</span>';
+    activeExam.part3.forEach(q => { navHtml += `<button type="button" data-jump="q-p3-${q.id}" id="nav-p3-${q.id}" class="px-2 h-8 rounded-lg border border-slate-200 text-xs font-bold bg-white">III.${q.id}</button>`; });
+    nav.innerHTML = navHtml;
+
+    let html = `<div data-sec="p1" class="exam-sec space-y-3 mb-6">
+      <div class="bg-[#eef3f9] border-l-4 border-[#1b365d] rounded-r-xl p-3 font-bold text-[#1b365d] text-sm sm:text-base">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (3,0 điểm • 0,25đ/câu)</div>`;
+    activeExam.part1.forEach(q => {
+      html += `<article id="q-p1-${q.id}" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap justify-between gap-2 mb-3">
+          <div class="text-base"><span class="inline-block bg-[#1b365d] text-white text-xs font-bold px-2 py-0.5 rounded mr-2">Câu ${q.id}</span>${q.stem}</div>
+          <span id="tag-p1-${q.id}" class="text-xs font-bold px-2 py-0.5 rounded-full hidden"></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${['A','B','C','D'].map(k => `<button type="button" data-p1="${q.id}" data-opt="${k}" class="opt-btn flex items-center gap-2.5 text-left p-3 rounded-xl border border-slate-300 bg-white hover:border-[#1b365d] transition text-sm sm:text-base">
+            <span class="w-7 h-7 rounded-full bg-slate-100 text-[#1b365d] font-bold text-xs flex items-center justify-center shrink-0">${k}</span>
+            <span>${q.options[k]}</span>
+          </button>`).join('')}
+        </div>
+        <div id="exp-p1-${q.id}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border-l-4 border-[#1b365d] text-xs sm:text-sm"></div>
+      </article>`;
+    });
+    html += `</div>`;
+
+    html += `<div data-sec="p2" class="exam-sec space-y-3 mb-6">
+      <div class="bg-[#eef3f9] border-l-4 border-[#1b365d] rounded-r-xl p-3 font-bold text-[#1b365d] text-sm sm:text-base">PHẦN II. Trắc nghiệm đúng sai (4,0 điểm • Đúng 1/2/3/4 ý được 0,1/0,25/0,5/1,0đ)</div>`;
+    activeExam.part2.forEach(q => {
+      html += `<article id="q-p2-${q.id}" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="mb-3 text-base"><span class="inline-block bg-[#1b365d] text-white text-xs font-bold px-2 py-0.5 rounded mr-2">Bài ${q.id}</span>${q.stem}</div>
+        <div class="space-y-2.5">
+          ${q.items.map(it => `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm sm:text-base flex-1"><strong>${it.key})</strong> ${it.text}</div>
+              <div class="flex gap-2 shrink-0">
+                <button type="button" data-p2="${q.id}" data-key="${it.key}" data-val="true" class="tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">Đúng</button>
+                <button type="button" data-p2="${q.id}" data-key="${it.key}" data-val="false" class="tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">Sai</button>
+              </div>
+            </div>
+            <div id="fb-p2-${q.id}-${it.key}" class="hidden mt-2 text-xs p-2 rounded-lg"></div>
+          </div>`).join('')}
+        </div>
+      </article>`;
+    });
+    html += `</div>`;
+
+    html += `<div data-sec="p3" class="exam-sec space-y-3">
+      <div class="bg-[#eef3f9] border-l-4 border-[#1b365d] rounded-r-xl p-3 font-bold text-[#1b365d] text-sm sm:text-base">PHẦN III. Trắc nghiệm trả lời ngắn (3,0 điểm • 0,5đ/câu)</div>`;
+    activeExam.part3.forEach(q => {
+      html += `<article id="q-p3-${q.id}" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap justify-between gap-2 mb-3">
+          <div class="text-base"><span class="inline-block bg-[#1b365d] text-white text-xs font-bold px-2 py-0.5 rounded mr-2">Bài ${q.id}</span>${q.stem}</div>
+          <span id="tag-p3-${q.id}" class="text-xs font-bold px-2 py-0.5 rounded-full hidden"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" inputmode="decimal" id="inp-p3-${q.id}" placeholder="Nhập đáp án..." class="w-48 px-3.5 py-2 rounded-xl border border-slate-300 font-bold text-[#1b365d] outline-none focus:border-[#1b365d]">
+          <button type="button" data-p3="${q.id}" class="px-4 py-2 rounded-xl bg-[#1b365d] text-white text-sm font-bold">Kiểm tra</button>
+        </div>
+        <div id="exp-p3-${q.id}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border-l-4 border-[#1b365d] text-xs sm:text-sm"></div>
+      </article>`;
+    });
+    html += `</div>`;
+    root.innerHTML = html;
+
+    // Bind events
+    root.querySelectorAll('.opt-btn').forEach(b => b.addEventListener('click', () => handleP1(Number(b.dataset.p1), b.dataset.opt, true)));
+    root.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => handleP2(Number(b.dataset.p2), b.dataset.key, b.dataset.val === 'true', true)));
+    root.querySelectorAll('[data-p3]').forEach(b => b.addEventListener('click', () => handleP3(Number(b.dataset.p3), true)));
+    nav.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+
+    // Restore previous selections
+    Object.keys(es.p1).forEach(id => handleP1(Number(id), es.p1[id], false));
+    Object.keys(es.p2).forEach(k => { const [id, key] = k.split('-'); handleP2(Number(id), key, es.p2[k], false); });
+    Object.keys(es.p3).forEach(id => {
+      const inp = document.getElementById(`inp-p3-${id}`);
+      if (inp) { inp.value = es.p3[id].raw; handleP3(Number(id), false); }
+    });
+    updateHUD();
+  }
+
+  function handleP1(id, opt, userAction) {
+    const q = activeExam.part1.find(x => x.id === id);
+    const es = getExamState(activeExam.id);
+    es.p1[id] = opt;
+    const ok = opt === q.correct;
+    if (userAction) { saveStore(); playTone(ok); }
+    const card = document.getElementById(`q-p1-${id}`);
+    card.querySelectorAll('.opt-btn').forEach(b => {
+      b.className = 'opt-btn flex items-center gap-2.5 text-left p-3 rounded-xl border transition text-sm sm:text-base ';
+      if (b.dataset.opt === q.correct) b.className += 'border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold';
+      else if (b.dataset.opt === opt && !ok) b.className += 'border-rose-600 bg-rose-50 text-rose-900';
+      else b.className += 'border-slate-300 bg-white';
+    });
+    const tag = document.getElementById(`tag-p1-${id}`);
+    tag.className = `text-xs font-bold px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+    tag.textContent = ok ? '✓ Đúng' : `✗ Đ/A: ${q.correct}`;
+    document.getElementById(`nav-p1-${id}`).className = `w-8 h-8 rounded-lg text-xs font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`;
+    const exp = document.getElementById(`exp-p1-${id}`);
+    exp.innerHTML = `<strong>Giải thích:</strong> ${q.exp}` + (q.casio ? `<div class="mt-1 text-emerald-800"><strong>Casio:</strong> ${q.casio}</div>` : '');
+    exp.classList.remove('hidden');
+    if (userAction) updateHUD();
+  }
+
+  function handleP2(id, key, val, userAction) {
+    const q = activeExam.part2.find(x => x.id === id);
+    const it = q.items.find(x => x.key === key);
+    const es = getExamState(activeExam.id);
+    es.p2[`${id}-${key}`] = val;
+    const ok = val === it.ans;
+    if (userAction) { saveStore(); playTone(ok); }
+    const card = document.getElementById(`q-p2-${id}`);
+    card.querySelectorAll(`[data-p2="${id}"][data-key="${key}"]`).forEach(b => {
+      const picked = (b.dataset.val === 'true') === val;
+      b.className = `tf-btn px-3.5 py-1.5 rounded-lg border text-xs font-bold ${picked ? (ok ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'border-slate-300 bg-white'}`;
+    });
+    const fb = document.getElementById(`fb-p2-${id}-${key}`);
+    fb.className = `mt-2 text-xs p-2 rounded-lg ${ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`;
+    fb.innerHTML = `<strong>${ok ? '✓ Đúng!' : '✗ Chưa đúng!'}</strong> Đáp án: <strong>${it.ans ? 'Đúng' : 'Sai'}</strong>. ${it.exp}`;
+    const rightCnt = q.items.filter(i => es.p2[`${id}-${i.key}`] === i.ans).length;
+    document.getElementById(`nav-p2-${id}`).className = `px-2 h-8 rounded-lg text-xs font-bold text-white ${rightCnt === 4 ? 'bg-emerald-600' : (rightCnt === 0 ? 'bg-rose-600' : 'bg-amber-500')}`;
+    if (userAction) updateHUD();
+  }
+
+  function handleP3(id, userAction) {
+    const q = activeExam.part3.find(x => x.id === id);
+    const inp = document.getElementById(`inp-p3-${id}`);
+    const norm = inp.value.trim().replace(/\s+/g, '').replace(/,/g, '.');
+    if (!norm) return;
+    const ok = q.valid.includes(norm);
+    const es = getExamState(activeExam.id);
+    es.p3[id] = { raw: inp.value, ok };
+    if (userAction) { saveStore(); playTone(ok); }
+    const tag = document.getElementById(`tag-p3-${id}`);
+    tag.className = `text-xs font-bold px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+    tag.textContent = ok ? '✓ Đúng' : `✗ Đ/A: ${q.ans}`;
+    document.getElementById(`nav-p3-${id}`).className = `px-2 h-8 rounded-lg text-xs font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`;
+    const exp = document.getElementById(`exp-p3-${id}`);
+    exp.innerHTML = `<strong>Đáp án chuẩn: ${q.ans}</strong> — ${q.exp}`;
+    exp.classList.remove('hidden');
+    if (userAction) updateHUD();
+  }
+
+  function computeStats() {
+    const es = getExamState(activeExam.id);
+    let p1Done = 0, p1Ok = 0;
+    activeExam.part1.forEach(q => { if (es.p1[q.id]) { p1Done++; if (es.p1[q.id] === q.correct) p1Ok++; } });
+    const p1Pts = p1Ok * 0.25;
+    let p2Done = 0, p2Ok = 0, p2Pts = 0;
+    const map = [0, 0.1, 0.25, 0.5, 1.0];
+    activeExam.part2.forEach(q => {
+      let r = 0;
+      q.items.forEach(i => { const k = `${q.id}-${i.key}`; if (es.p2[k] !== undefined) { p2Done++; if (es.p2[k] === i.ans) { p2Ok++; r++; } } });
+      p2Pts += map[r];
+    });
+    let p3Done = 0, p3Ok = 0;
+    activeExam.part3.forEach(q => { if (es.p3[q.id]) { p3Done++; if (es.p3[q.id].ok) p3Ok++; } });
+    const p3Pts = p3Ok * 0.5;
+    return { p1Ok, p1Pts, p2Ok, p2Pts, p3Ok, p3Pts, done: p1Done + p2Done + p3Done, ok: p1Ok + p2Ok + p3Ok, total: p1Pts + p2Pts + p3Pts };
+  }
+
+  function updateHUD() {
+    const es = getExamState(activeExam.id);
+    const s = computeStats();
+    document.getElementById('hud-student').textContent = `👤 ${store.studentName} (${store.studentClass})`;
+    document.getElementById('hud-attempt').textContent = `${es.attempt}/${MAX_ATTEMPTS}`;
+    document.getElementById('hud-done').textContent = `${s.done}/34`;
+    document.getElementById('hud-score').textContent = s.total.toFixed(2).replace('.', ',');
+    const locked = es.attempt >= MAX_ATTEMPTS;
+    document.getElementById('btn-exam-retry').disabled = locked;
+    document.getElementById('exam-lock-banner').classList.toggle('hidden', !locked);
+  }
+
+  function submitAndSummarize() {
+    const es = getExamState(activeExam.id);
+    const s = computeStats();
+    const idx = es.history.findIndex(h => h.attempt === es.attempt);
+    const rec = { attempt: es.attempt, score: s.total, ok: s.ok, time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) };
+    if (idx >= 0) es.history[idx] = rec; else es.history.push(rec);
+    if (es.attempt >= MAX_ATTEMPTS) es.finished = MAX_ATTEMPTS;
+    saveStore();
+    updateHUD();
+
+    document.getElementById('sum-total-score').textContent = `${s.total.toFixed(2).replace('.', ',')} / 10`;
+    document.getElementById('sum-student-info').textContent = `${store.studentName} (${store.studentClass}) • Lượt ${es.attempt}/${MAX_ATTEMPTS}`;
+    document.getElementById('sum-detail-count').textContent = `Đúng ${s.ok}/34 lệnh hỏi (Đã làm ${s.done}/34)`;
+    document.getElementById('sum-p1-cnt').textContent = `${s.p1Ok}/12`;
+    document.getElementById('sum-p1-pts').textContent = s.p1Pts.toFixed(2).replace('.', ',');
+    document.getElementById('sum-p2-cnt').textContent = `${s.p2Ok}/16`;
+    document.getElementById('sum-p2-pts').textContent = s.p2Pts.toFixed(2).replace('.', ',');
+    document.getElementById('sum-p3-cnt').textContent = `${s.p3Ok}/6`;
+    document.getElementById('sum-p3-pts').textContent = s.p3Pts.toFixed(2).replace('.', ',');
+    document.getElementById('sum-history').innerHTML = `<strong>📈 Lịch sử điểm:</strong><br>` + es.history.map(h => `• Lượt ${h.attempt}: <strong>${h.score.toFixed(2).replace('.', ',')}đ</strong> (${h.ok}/34 ý đúng) – ${h.time}`).join('<br>');
+    document.getElementById('btn-sum-retry').classList.toggle('hidden', es.attempt >= MAX_ATTEMPTS);
+
+    const gMsg = document.getElementById('sum-gsheet-msg');
+    if (GOOGLE_SHEET_URL) {
+      fetch(GOOGLE_SHEET_URL, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: store.studentName, className: store.studentClass, attempt: es.attempt, p1Score: s.p1Pts, p2Score: s.p2Pts, p3Score: s.p3Pts, totalScore: s.total })
+      }).then(() => { gMsg.textContent = '✅ Đã tự động gửi điểm về Google Sheets của giáo viên.'; })
+        .catch(() => { gMsg.textContent = '⚠️ Chưa gửi được lên Google Sheets (lỗi mạng).'; });
+    } else {
+      gMsg.textContent = 'ℹ️ Đang lưu điểm trên máy học sinh (dán GOOGLE_SHEET_URL trong code để thu điểm tự động).';
+    }
+    document.getElementById('modal-summary').classList.remove('hidden');
+  }
+
+  function startAttempt2() {
+    const es = getExamState(activeExam.id);
+    if (es.attempt >= MAX_ATTEMPTS) return;
+    es.attempt = 2; es.finished = 1; es.p1 = {}; es.p2 = {}; es.p3 = {};
+    saveStore();
+    document.getElementById('modal-summary').classList.add('hidden');
+    remainingSec = activeExam.durationMin * 60;
+    startTimer();
+    renderExamQuestions();
+  }
+
+  // ==================== GLOBAL EVENTS ====================
+  document.addEventListener('click', e => {
+    const openBtn = e.target.closest('[data-open-exam]');
+    if (openBtn && !openBtn.disabled) startExam(openBtn.dataset.openExam);
+  });
+  document.getElementById('nav-home-brand').addEventListener('click', () => { renderHome(); showView('home'); });
+  document.getElementById('btn-nav-home').addEventListener('click', () => { renderHome(); showView('home'); });
+  document.getElementById('btn-nav-guide').addEventListener('click', () => showView('guide'));
+  document.getElementById('btn-hero-guide').addEventListener('click', () => showView('guide'));
+  document.getElementById('btn-guide-back').addEventListener('click', () => { renderHome(); showView('home'); });
+
+  document.querySelectorAll('.grade-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.grade-btn').forEach(x => x.className = 'grade-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200');
+    b.className = 'grade-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1b365d] text-white';
+    renderHome(b.dataset.grade);
+  }));
+
+  document.querySelectorAll('.part-tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.part-tab').forEach(x => x.className = 'part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700');
+    t.className = 'part-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b365d] text-white';
+    const f = t.dataset.part;
+    document.querySelectorAll('.exam-sec').forEach(sec => sec.classList.toggle('hidden', f !== 'all' && sec.dataset.sec !== f));
+  }));
+
+  document.getElementById('btn-login-cancel').addEventListener('click', () => document.getElementById('modal-login').classList.add('hidden'));
+  document.getElementById('btn-login-start').addEventListener('click', () => {
+    const n = document.getElementById('inp-name').value.trim();
+    const c = document.getElementById('inp-class').value.trim();
+    if (!n || !c) { document.getElementById('login-err').classList.remove('hidden'); return; }
+    document.getElementById('login-err').classList.add('hidden');
+    store.studentName = n; store.studentClass = c; saveStore();
+    document.getElementById('modal-login').classList.add('hidden');
+    if (pendingExamId) startExam(pendingExamId);
+  });
+
+  document.getElementById('btn-exam-sound').addEventListener('click', function() {
+    soundOn = !soundOn; this.textContent = soundOn ? '🔊' : '🔇';
+  });
+  document.getElementById('btn-exam-submit').addEventListener('click', submitAndSummarize);
+  document.getElementById('btn-exam-retry').addEventListener('click', startAttempt2);
+  document.getElementById('btn-sum-retry').addEventListener('click', startAttempt2);
+  document.getElementById('btn-sum-close').addEventListener('click', () => document.getElementById('modal-summary').classList.add('hidden'));
+  document.getElementById('btn-sum-ok').addEventListener('click', () => document.getElementById('modal-summary').classList.add('hidden'));
+
+  window.onload = function() {
+    loadStore();
+    renderHome('all');
+  };
+})();
+</script>
+</body>
+</html>
